@@ -1,4 +1,4 @@
-export const CONTACT_EMAIL = 'info@hummingbirdsglobal.org'
+export const CONTACT_EMAIL = 'sales@hummingbirdsglobal.org'
 
 export function createEmailLink(subject: string, body: string) {
   return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`

@@ -5,7 +5,7 @@ Official website for Hummingbirds Global Services (Pvt) Ltd, a fully online visa
 ## Website
 
 - Production: https://www.hummingbirdsglobal.org
-- Contact: info@hummingbirdsglobal.org
+- Contact: sales@hummingbirdsglobal.org
 
 ## Technology
 

@@ -105,7 +105,7 @@ const faqs = [
   {
     question: 'What happens after I prepare an enquiry?',
     answer:
-      'The website assistant can answer general questions and prepare an email-ready case summary. You can then send it to info@hummingbirdsglobal.org for review.',
+      'The website assistant can answer general questions and prepare an email-ready case summary. You can then send it to sales@hummingbirdsglobal.org for review.',
   },
 ]
 
