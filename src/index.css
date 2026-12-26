@@ -1,0 +1,173 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'HGS Display';
+  src: url('/fonts/NotoSansDisplay-Black.woff') format('woff');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'HGS Sans';
+  src: url('/fonts/NotoSans-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'HGS Sans';
+  src: url('/fonts/NotoSans-Medium.woff') format('woff');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'HGS Sans';
+  src: url('/fonts/NotoSans-SemiBold.woff') format('woff');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'HGS Sans';
+  src: url('/fonts/NotoSans-Bold.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'HGS Mono';
+  src: url('/fonts/NotoSansMono-Medium.woff') format('woff');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    /* Primitive British green and gold palette */
+    --green-900: oklch(0.3146 0.0734 139.03);
+    --gold-700: oklch(0.5194 0.0684 74.89);
+    --gold-500: oklch(0.6560 0.0850 82.02);
+    --gold-300: oklch(0.8046 0.0836 86.32);
+    --cream-50: oklch(0.9726 0.0026 106.45);
+    --sand-50: oklch(0.9567 0.0147 98.29);
+    --sage-100: oklch(0.8753 0.0126 137.79);
+
+    /* Theme aliases used by component styles */
+    --navy-900: var(--green-900);
+    --red-500: var(--gold-500);
+    --yellow-300: var(--gold-300);
+    --pink-100: var(--cream-50);
+    --lavender-100: var(--sand-50);
+    --blue-200: var(--sage-100);
+
+    /* Semantic palette */
+    --surface-dark: var(--green-900);
+    --surface-light: var(--sand-50);
+    --surface-warm: var(--cream-50);
+    --surface-accent: var(--gold-300);
+    --text-on-dark: var(--cream-50);
+    --text-on-light: var(--green-900);
+    --action-primary: var(--gold-300);
+    --action-hover: var(--green-900);
+
+    /* Component tokens */
+    --button-bg: var(--action-primary);
+    --button-fg: var(--text-on-light);
+    --input-bg: var(--sand-50);
+    --input-border: color-mix(in oklch, var(--green-900) 28%, transparent);
+    --divider-dark: color-mix(in oklch, var(--cream-50) 25%, transparent);
+    --divider-light: color-mix(in oklch, var(--green-900) 18%, transparent);
+
+    --background: 106 51% 15%;
+    --foreground: 60 11% 96%;
+    --card: 46 35% 93%;
+    --card-foreground: 106 51% 15%;
+    --popover: 46 35% 93%;
+    --popover-foreground: 106 51% 15%;
+    --primary: 41 52% 67%;
+    --primary-foreground: 106 51% 15%;
+    --secondary: 106 51% 15%;
+    --secondary-foreground: 60 11% 96%;
+    --muted: 105 9% 83%;
+    --muted-foreground: 106 35% 25%;
+    --accent: 41 52% 67%;
+    --accent-foreground: 106 51% 15%;
+    --destructive: 30 45% 40%;
+    --destructive-foreground: 60 11% 96%;
+    --border: 106 15% 70%;
+    --input: 106 15% 70%;
+    --ring: 35 35% 50%;
+    --radius: 0.75rem;
+  }
+
+  * {
+    box-sizing: border-box;
+    border-color: var(--divider-light);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 112px;
+    background: var(--surface-dark);
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100dvh;
+    background: var(--surface-dark);
+    color: var(--text-on-light);
+    font-family: 'HGS Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    font-variant-numeric: lining-nums;
+    text-rendering: optimizeLegibility;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  button,
+  a,
+  summary,
+  label:has(input) {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    color: inherit;
+  }
+
+  ::selection {
+    background: var(--action-primary);
+    color: var(--text-on-light);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--gold-500);
+    outline-offset: 4px;
+    box-shadow: 0 0 0 6px var(--green-900);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
