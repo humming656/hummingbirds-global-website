@@ -31,7 +31,7 @@ The production output is generated in `dist/`.
 
 ## Deployment
 
-This repository is connected to Vercel. Pushing to the `main` branch triggers a production deployment.
+This public repository is connected to Vercel. Every push to the `main` branch triggers a production deployment. Confirm that the latest deployment is marked **Ready** before checking the live domain.
 
 ## Important
 
