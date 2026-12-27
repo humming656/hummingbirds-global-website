@@ -212,7 +212,7 @@ export default function Home() {
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     const brief = [
-      'HUMMINGBIRDS GLOBAL SERVICES — VISA ENQUIRY',
+      'HUMMINGBIRDS GLOBAL SERVICES — GENERAL ENQUIRY',
       '',
       `Name: ${formData.name.trim()}`,
       `Service: ${selectedService}`,
@@ -307,7 +307,7 @@ export default function Home() {
               </p>
               <div className="hero-actions">
                 <a className="button button-primary" href="#businesses"><span>Explore our businesses</span><ArrowRight size={20} /></a>
-                <a className="underlined-link" href="#enquiry">Start a visa enquiry</a>
+                <a className="underlined-link" href="#enquiry">General enquiry</a>
               </div>
             </div>
             <div className="hero-collage" aria-label="Hummingbirds business areas">
@@ -483,9 +483,9 @@ export default function Home() {
         <section id="enquiry" className="enquiry-section section-pad" aria-labelledby="enquiry-title">
           <div className="enquiry-grid page-grid">
             <div className="enquiry-heading">
-              <p className="eyebrow">Your visa next step starts here</p>
+              <p className="eyebrow">Your next step starts here</p>
               <h2 id="enquiry-title" className="display-heading">Build your<br />enquiry brief.</h2>
-              <p>Answer four quick questions. You’ll get a structured visa brief to copy and share for an online case review.</p>
+              <p>Answer four quick questions. You’ll get a structured enquiry brief to copy and share for an online case review.</p>
               <div className="enquiry-note">
                 <Globe size={22} aria-hidden="true" />
                 <p><strong>Gmail handoff:</strong> this form opens a pre-addressed draft in Gmail. Review it and press Send; nothing is sent or stored by this website.</p>
@@ -579,7 +579,7 @@ export default function Home() {
                   <div className="result-actions">
                     <a
                       className="button button-primary"
-                      href={createGmailLink(`Online visa enquiry — ${formData.name}`, summary)}
+                      href={createGmailLink(`General enquiry — ${formData.name}`, summary)}
                       target="_blank"
                       rel="noreferrer"
                     >
@@ -619,7 +619,7 @@ export default function Home() {
         <section className="final-cta" aria-labelledby="final-cta-title">
           <p className="eyebrow">Your next move starts here</p>
           <h2 id="final-cta-title" className="display-heading">Let’s move it<br />forward.</h2>
-          <a className="button button-dark" href="#enquiry"><span>Start your visa brief</span><ArrowUpRight size={21} /></a>
+          <a className="button button-dark" href="#enquiry"><span>General enquiry</span><ArrowUpRight size={21} /></a>
         </section>
       </main>
 
