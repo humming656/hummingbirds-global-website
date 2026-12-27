@@ -1,6 +1,6 @@
 # Hummingbirds Global Services
 
-Official website for Hummingbirds Global Services (Pvt) Ltd, a multi-business company covering visa consultancy, real estate, car sales and purchases, and commodity trading. The visa consultancy process is fully online, with honest advice and case-specific file preparation.
+Official website for Hummingbirds Global Services (Pvt) Ltd, a multi-business company covering visa consultancy, real estate, car sales and purchases, commodity trading, and IT and software services. Services include business websites, apps, custom software and restaurant systems. The visa consultancy process is fully online, with honest advice and case-specific file preparation.
 
 ## Website
 

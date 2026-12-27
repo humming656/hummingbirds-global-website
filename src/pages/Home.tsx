@@ -8,6 +8,7 @@ import {
   Car,
   Check,
   ChevronDown,
+  Code2,
   Copy,
   FileCheck,
   Globe,
@@ -63,6 +64,16 @@ const businesses = [
     link: createGmailLink('Commodity trading enquiry — website', 'Name:\n\nBusiness area: Commodity Trading\n\nWhat I would like to discuss:\n'),
     action: 'Discuss commodities',
     className: 'business-wide',
+  },
+  {
+    title: 'IT & Software Services',
+    number: '05',
+    image: '/images/it-services.svg',
+    alt: 'Website, mobile app and restaurant software interfaces illustrated on a dark green background',
+    description: 'Business websites, app development, custom software and restaurant ordering or management systems.',
+    link: createGmailLink('IT and software project enquiry — website', 'Name:\n\nBusiness area: IT & Software Services\n\nProject type: Website / App / Restaurant software / Other business software\n\nWhat I would like to build or improve:\n'),
+    action: 'Discuss an IT project',
+    className: 'business-full',
   },
 ]
 
@@ -131,7 +142,7 @@ const destinations = [
 const faqs = [
   {
     question: 'Is Hummingbirds only a visa consultancy?',
-    answer: 'No. Hummingbirds Global Services brings together visa consultancy, real estate, car sales and purchases, and commodity trading. Each enquiry is handled according to its own business area.',
+    answer: 'No. Hummingbirds Global Services brings together visa consultancy, real estate, car sales and purchases, commodity trading, and IT and software services. Each enquiry is handled according to its own business area.',
   },
   {
     question: 'Which visa service should I choose?',
@@ -148,6 +159,10 @@ const faqs = [
   {
     question: 'Do you mention guaranteed trading returns?',
     answer: 'No. Commodity markets involve risk. We do not present fixed profits, guaranteed returns or risk-free trading claims.',
+  },
+  {
+    question: 'What IT and software services do you offer?',
+    answer: 'We develop business websites, apps and custom software, including restaurant ordering and management systems. Share your current process and what you want to improve, and we can discuss a practical project scope.',
   },
   {
     question: 'What happens after I prepare an enquiry?',
@@ -281,14 +296,14 @@ export default function Home() {
         <section className="hero" aria-labelledby="hero-title">
           <div className="hero-grid page-grid">
             <div className="hero-heading-wrap">
-              <p className="eyebrow hero-eyebrow">One name. Four ways forward.</p>
+              <p className="eyebrow hero-eyebrow">One name. Five ways forward.</p>
               <h1 id="hero-title" className="hero-title">
                 <span className="hero-line hero-line-one">Built for</span>
                 <span className="hero-line hero-line-two">your next</span>
                 <span className="hero-line hero-line-three">move.</span>
               </h1>
               <p className="hero-intro">
-                Visa consultancy, real estate, car sales and purchases, and commodity trading—guided by clear advice and careful decisions.
+                Visa consultancy, real estate, car sales and purchases, commodity trading, websites, apps and business software—guided by clear advice and careful decisions.
               </p>
               <div className="hero-actions">
                 <a className="button button-primary" href="#businesses"><span>Explore our businesses</span><ArrowRight size={20} /></a>
@@ -310,6 +325,7 @@ export default function Home() {
             <span><Building2 size={16} /> Real estate</span>
             <span><Car size={16} /> Cars</span>
             <span><TrendingUp size={16} /> Commodities</span>
+            <span><Code2 size={16} /> IT & software</span>
           </div>
         </section>
 
@@ -319,6 +335,7 @@ export default function Home() {
               <div className="marquee-group" key={group} aria-hidden={group === 1}>
                 <span>VISA CONSULTANCY</span><i>✦</i><span>REAL ESTATE</span><i>✦</i>
                 <span>CAR SALES & PURCHASES</span><i>✦</i><span>COMMODITY TRADING</span><i>✦</i>
+                <span>WEBSITES · APPS · BUSINESS SOFTWARE</span><i>✦</i>
               </div>
             ))}
           </div>
@@ -414,6 +431,11 @@ export default function Home() {
               <h3>Commodity Trading</h3>
               <p>Research-led participation in commodity markets with disciplined planning. Market activity involves risk; no fixed return is promised.</p>
             </div>
+            <div className="business-note">
+              <Code2 size={28} strokeWidth={1.5} />
+              <h3>IT & Software Services</h3>
+              <p>Business websites, apps, custom software and restaurant systems shaped around your actual workflow and customers.</p>
+            </div>
           </div>
         </section>
 
@@ -444,7 +466,7 @@ export default function Home() {
             </div>
             <div className="about-copy">
               <p className="about-lead">
-                Hummingbirds Global Services is a multi-business company bringing together visa consultancy, real estate, vehicles and commodity trading.
+                Hummingbirds Global Services is a multi-business company bringing together visa consultancy, real estate, vehicles, commodity trading, and IT and software services.
               </p>
               <p>
                 Our visa process is fully online. Showroom and office plans are in progress, so no public physical address is listed yet. We do not promise visa approval, guaranteed trading returns or outcomes we cannot control.
