@@ -1,0 +1,46 @@
+{
+  "id": "/",
+  "name": "Hummingbirds Global Services",
+  "short_name": "Hummingbirds",
+  "description": "Visa consultancy, real estate, car sales and purchases, commodity trading, and IT and software services.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#1c3a13",
+  "theme_color": "#1c3a13",
+  "categories": ["business", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "General enquiry",
+      "short_name": "Enquiry",
+      "url": "/#enquiry",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Visa services",
+      "short_name": "Visas",
+      "url": "/#services",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "IT & software services",
+      "short_name": "IT services",
+      "url": "/#businesses",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

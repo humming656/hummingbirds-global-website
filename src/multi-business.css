@@ -333,6 +333,7 @@
   .hero-tile-4 { transform: none; }
 }
 
+
 /* IT and software division */
 .hero-collage {
   height: min(700px, calc(100dvh - 180px));
@@ -390,3 +391,32 @@
   .business-card.business-full { min-height: 420px; }
   .business-card.business-full > img { object-position: 52% center; }
 }
+
+
+/* Installable mobile app */
+.pwa-install {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--divider-dark);
+}
+.pwa-install button,
+.pwa-installed {
+  width: 100%;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 0;
+  background: transparent;
+  color: var(--gold-300);
+  font-weight: 700;
+  text-align: left;
+}
+.pwa-install button { cursor: pointer; }
+.pwa-install p {
+  margin: 8px 0 4px;
+  color: var(--cream-50);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.pwa-installed { justify-content: flex-start; }
