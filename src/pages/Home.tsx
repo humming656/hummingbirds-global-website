@@ -21,8 +21,12 @@ import {
 } from 'lucide-react'
 import '../App.css'
 import '../multi-business.css'
+import '../inner-pages.css'
+import { Link } from 'react-router'
 import VisaAssistant from '../components/VisaAssistant'
 import PwaInstall from '../components/PwaInstall'
+import Reveal from '../components/Reveal'
+import { caseNotes, guides } from '../content/siteContent'
 import { CONTACT_EMAIL, createGmailLink } from '../lib/contact'
 
 const businesses = [
@@ -32,7 +36,7 @@ const businesses = [
     image: '/images/visa-students.webp',
     alt: 'International students together on a university campus',
     description: 'Visit, student and work visa guidance with honest advice and case-specific file preparation.',
-    link: '#services',
+    link: '/services/visa-consultancy',
     action: 'Explore visa services',
     className: 'business-wide',
   },
@@ -42,8 +46,8 @@ const businesses = [
     image: '/images/real-estate.webp',
     alt: 'Contemporary residential property surrounded by landscaped gardens',
     description: 'Property sale and purchase support, buyer and seller coordination, and clear next steps.',
-    link: createGmailLink('Real estate enquiry — website', 'Name:\n\nBusiness area: Real Estate\n\nProperty or requirement I would like to discuss:\n'),
-    action: 'Discuss real estate',
+    link: '/services/real-estate',
+    action: 'Explore real estate',
     className: '',
   },
   {
@@ -52,8 +56,8 @@ const businesses = [
     image: '/images/car-sales.webp',
     alt: 'Premium vehicles displayed inside a modern showroom',
     description: 'Vehicle sourcing, sale and purchase assistance, and inspection and document coordination.',
-    link: createGmailLink('Car sale or purchase enquiry — website', 'Name:\n\nBusiness area: Car Sales & Purchases\n\nVehicle or requirement I would like to discuss:\n'),
-    action: 'Discuss a vehicle',
+    link: '/services/car-sales-purchases',
+    action: 'Explore car sales',
     className: '',
   },
   {
@@ -62,8 +66,8 @@ const businesses = [
     image: '/images/commodities.webp',
     alt: 'Gold bullion bars representing commodity markets',
     description: 'Research-led commodity market activity with disciplined planning and a clear view of risk.',
-    link: createGmailLink('Commodity trading enquiry — website', 'Name:\n\nBusiness area: Commodity Trading\n\nWhat I would like to discuss:\n'),
-    action: 'Discuss commodities',
+    link: '/services/commodity-trading',
+    action: 'Explore commodities',
     className: 'business-wide',
   },
   {
@@ -72,8 +76,8 @@ const businesses = [
     image: '/images/it-services.svg',
     alt: 'Website, mobile app and restaurant software interfaces illustrated on a dark green background',
     description: 'Business websites, app development, custom software and restaurant ordering or management systems.',
-    link: createGmailLink('IT and software project enquiry — website', 'Name:\n\nBusiness area: IT & Software Services\n\nProject type: Website / App / Restaurant software / Other business software\n\nWhat I would like to build or improve:\n'),
-    action: 'Discuss an IT project',
+    link: '/services/it-software-services',
+    action: 'Explore IT services',
     className: 'business-full',
   },
 ]
@@ -133,11 +137,11 @@ const processSteps = [
 ]
 
 const destinations = [
-  { city: 'London', code: 'UK' },
-  { city: 'Toronto', code: 'CA' },
-  { city: 'Sydney', code: 'AU' },
-  { city: 'Berlin', code: 'DE' },
-  { city: 'Dubai', code: 'AE' },
+  { city: 'London', code: 'UK', slug: 'united-kingdom' },
+  { city: 'Toronto', code: 'CA', slug: 'canada' },
+  { city: 'Sydney', code: 'AU', slug: 'australia' },
+  { city: 'Berlin', code: 'DE', slug: 'germany' },
+  { city: 'Dubai', code: 'AE', slug: 'united-arab-emirates' },
 ]
 
 const faqs = [
@@ -190,6 +194,19 @@ export default function Home() {
   const [summary, setSummary] = useState('')
   const [submitted, setSubmitted] = useState(false)
   const [copied, setCopied] = useState(false)
+
+  useEffect(() => {
+    const title = 'Hummingbirds Global Services | Multi-Business & IT Services'
+    const description = 'Visa consultancy, real estate, car sales and purchases, commodity trading, and IT and software services.'
+    document.title = title
+    document.querySelector('meta[name="description"]')?.setAttribute('content', description)
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', 'https://www.hummingbirdsglobal.org/')
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content', title)
+    document.querySelector('meta[property="og:description"]')?.setAttribute('content', 'Clear advice and careful coordination across visa consultancy, real estate, car sales and purchases, commodity trading, and IT and software services.')
+    document.querySelector('meta[property="og:url"]')?.setAttribute('content', 'https://www.hummingbirdsglobal.org/')
+    document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', title)
+    document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', 'Clear advice and careful coordination across visa consultancy, real estate, car sales and purchases, commodity trading, and IT and software services.')
+  }, [])
 
   useEffect(() => {
     const closeOnEscape = (event: KeyboardEvent) => {
@@ -267,8 +284,8 @@ export default function Home() {
           <nav className="desktop-nav" aria-label="Main navigation">
             <a href="#businesses">Businesses</a>
             <a href="#services">Visa services</a>
-            <a href="#about">About</a>
-            <a href="#faq">FAQs</a>
+            <Link to="/case-studies">Case notes</Link>
+            <Link to="/guides">Guides</Link>
           </nav>
           <a className="nav-cta" href="#enquiry">Start an enquiry <ArrowUpRight size={17} /></a>
           <button
@@ -285,8 +302,8 @@ export default function Home() {
             <nav id="mobile-navigation" className="mobile-nav" aria-label="Mobile navigation">
               <a href="#businesses" onClick={() => setMenuOpen(false)}>Businesses</a>
               <a href="#services" onClick={() => setMenuOpen(false)}>Visa services</a>
-              <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
-              <a href="#faq" onClick={() => setMenuOpen(false)}>FAQs</a>
+              <Link to="/case-studies" onClick={() => setMenuOpen(false)}>Case notes</Link>
+              <Link to="/guides" onClick={() => setMenuOpen(false)}>Guides</Link>
               <a href="#enquiry" onClick={() => setMenuOpen(false)}>Start an enquiry <ArrowUpRight size={18} /></a>
               <PwaInstall />
             </nav>
@@ -358,9 +375,9 @@ export default function Home() {
                   <span className="business-number">{business.number}</span>
                   <h3>{business.title}</h3>
                   <p>{business.description}</p>
-                  <a href={business.link} target={business.link.startsWith('http') ? '_blank' : undefined} rel={business.link.startsWith('http') ? 'noreferrer' : undefined}>
+                  <Link to={business.link}>
                     {business.action}<ArrowUpRight size={20} />
-                  </a>
+                  </Link>
                 </div>
               </article>
             ))}
@@ -377,9 +394,9 @@ export default function Home() {
             <span className="destination-label">World destinations, case by case</span>
             <div className="destination-list">
               {destinations.map((destination) => (
-                <span className="destination" key={destination.city}>
-                  <b>{destination.code}</b>{destination.city}
-                </span>
+                <Link className="destination" key={destination.city} to={`/destinations/${destination.slug}`}>
+                  <b>{destination.code}</b>{destination.city}<ArrowUpRight size={14} />
+                </Link>
               ))}
             </div>
           </div>
@@ -479,6 +496,40 @@ export default function Home() {
               <div><span>02</span><h3>Careful coordination</h3><p>Documents, details and next steps handled around the actual case or transaction.</p></div>
               <div><span>03</span><h3>Honest progress</h3><p>No exaggerated claims, invented locations or promises of guaranteed outcomes.</p></div>
             </div>
+          </div>
+        </section>
+
+        <section id="case-notes" className="home-content-section" aria-labelledby="case-notes-title">
+          <div className="home-section-heading">
+            <div><p className="eyebrow">Real work · Honest outcomes</p><h2 id="case-notes-title" className="display-heading">Case notes.<br />Not promises.</h2></div>
+            <Link className="underlined-link" to="/case-studies">View all case notes<ArrowUpRight size={17} /></Link>
+          </div>
+          <div className="guide-library">
+            {caseNotes.map((note, index) => (
+              <Reveal key={note.title} className="library-card" delay={index * 80}>
+                <p className="eyebrow">{note.tag}</p>
+                <h2>{note.title}</h2>
+                <p>{note.context}</p>
+                <Link to="/case-studies">Read the case note<ArrowRight size={18} /></Link>
+              </Reveal>
+            ))}
+          </div>
+        </section>
+
+        <section id="guides" className="home-content-section home-guides-section" aria-labelledby="guides-title">
+          <div className="home-section-heading">
+            <div><p className="eyebrow">Prepare with more confidence</p><h2 id="guides-title" className="display-heading">Useful guides.<br />Clearer files.</h2></div>
+            <Link className="underlined-link" to="/guides">Browse all guides<ArrowUpRight size={17} /></Link>
+          </div>
+          <div className="guide-library">
+            {guides.map((guide, index) => (
+              <Reveal key={guide.slug} className="library-card" delay={index * 80}>
+                <p className="eyebrow">{guide.category} · {guide.readTime}</p>
+                <h2>{guide.title}</h2>
+                <p>{guide.summary}</p>
+                <Link to={`/guides/${guide.slug}`}>Read the guide<ArrowRight size={18} /></Link>
+              </Reveal>
+            ))}
           </div>
         </section>
 
@@ -629,7 +680,7 @@ export default function Home() {
         <div className="footer-main page-grid">
           <Brand />
           <nav aria-label="Footer navigation">
-            <a href="#businesses">Businesses</a><a href="#services">Visa services</a><a href="#about">About</a><a href="#faq">FAQs</a>
+            <a href="#businesses">Businesses</a><a href="#services">Visa services</a><Link to="/case-studies">Case notes</Link><Link to="/guides">Guides</Link><a href="#faq">FAQs</a>
           </nav>
           <a className="underlined-link" href="#top">Back to top ↑</a>
         </div>
