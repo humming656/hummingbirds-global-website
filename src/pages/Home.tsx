@@ -344,7 +344,7 @@ export default function Home() {
         <section id="businesses" className="businesses-section section-pad" aria-labelledby="businesses-title">
           <div className="section-heading page-grid">
             <p className="eyebrow">A multi-business company</p>
-            <h2 id="businesses-title" className="display-heading section-title">Four businesses.<br />One standard.</h2>
+            <h2 id="businesses-title" className="display-heading section-title">Five businesses.<br />One standard.</h2>
             <p className="section-intro">Different fields, the same approach: understand the requirement, explain the options clearly and handle every detail with care.</p>
           </div>
           <div className="business-grid page-grid">
