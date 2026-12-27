@@ -22,6 +22,7 @@ import {
 import '../App.css'
 import '../multi-business.css'
 import VisaAssistant from '../components/VisaAssistant'
+import PwaInstall from '../components/PwaInstall'
 import { CONTACT_EMAIL, createGmailLink } from '../lib/contact'
 
 const businesses = [
@@ -287,6 +288,7 @@ export default function Home() {
               <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
               <a href="#faq" onClick={() => setMenuOpen(false)}>FAQs</a>
               <a href="#enquiry" onClick={() => setMenuOpen(false)}>Start an enquiry <ArrowUpRight size={18} /></a>
+              <PwaInstall />
             </nav>
           )}
         </div>
