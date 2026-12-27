@@ -4,108 +4,154 @@ import {
   ArrowRight,
   ArrowUpRight,
   Briefcase,
-  GraduationCap,
+  Building2,
+  Car,
   Check,
   ChevronDown,
   Copy,
   FileCheck,
   Globe,
+  GraduationCap,
   Menu,
   Plane,
   RotateCcw,
+  TrendingUp,
   X,
 } from 'lucide-react'
 import '../App.css'
+import '../multi-business.css'
 import VisaAssistant from '../components/VisaAssistant'
 import { CONTACT_EMAIL, createGmailLink } from '../lib/contact'
+
+const businesses = [
+  {
+    title: 'Visa Consultancy',
+    number: '01',
+    image: '/images/visa-students.webp',
+    alt: 'International students together on a university campus',
+    description: 'Visit, student and work visa guidance with honest advice and case-specific file preparation.',
+    link: '#services',
+    action: 'Explore visa services',
+    className: 'business-wide',
+  },
+  {
+    title: 'Real Estate',
+    number: '02',
+    image: '/images/real-estate.webp',
+    alt: 'Contemporary residential property surrounded by landscaped gardens',
+    description: 'Property sale and purchase support, buyer and seller coordination, and clear next steps.',
+    link: createGmailLink('Real estate enquiry — website', 'Name:\n\nBusiness area: Real Estate\n\nProperty or requirement I would like to discuss:\n'),
+    action: 'Discuss real estate',
+    className: '',
+  },
+  {
+    title: 'Car Sales & Purchases',
+    number: '03',
+    image: '/images/car-sales.webp',
+    alt: 'Premium vehicles displayed inside a modern showroom',
+    description: 'Vehicle sourcing, sale and purchase assistance, and inspection and document coordination.',
+    link: createGmailLink('Car sale or purchase enquiry — website', 'Name:\n\nBusiness area: Car Sales & Purchases\n\nVehicle or requirement I would like to discuss:\n'),
+    action: 'Discuss a vehicle',
+    className: '',
+  },
+  {
+    title: 'Commodity Trading',
+    number: '04',
+    image: '/images/commodities.webp',
+    alt: 'Gold bullion bars representing commodity markets',
+    description: 'Research-led commodity market activity with disciplined planning and a clear view of risk.',
+    link: createGmailLink('Commodity trading enquiry — website', 'Name:\n\nBusiness area: Commodity Trading\n\nWhat I would like to discuss:\n'),
+    action: 'Discuss commodities',
+    className: 'business-wide',
+  },
+]
 
 const services = [
   {
     title: 'Visit Visa Applications',
     short: 'Visit visa',
-    description:
-      'Clear advice and organised file preparation for tourism, family visits and short-term travel, based on your actual purpose and circumstances.',
+    description: 'Clear advice and organised file preparation for tourism, family visits and short-term travel, based on your actual purpose and circumstances.',
     points: ['Purpose-led document checklist', 'Cover letter, itinerary and file review'],
     className: 'service-visa',
-    rotate: -0.7,
+    image: '/images/visa-travel.webp',
+    alt: 'International travel concept with an aircraft, passport and world landmarks',
+    rotate: -0.5,
     icon: Plane,
   },
   {
     title: 'Student Visa Applications',
     short: 'Student visa',
-    description:
-      'Online guidance for students preparing a study visa file, from admission documents to financial evidence and a clear application narrative.',
+    description: 'Online guidance for students preparing a study visa file, from admission documents to financial evidence and a clear application narrative.',
     points: ['Admission and financial document review', 'Study-plan and supporting letter preparation'],
     className: 'service-travel',
-    rotate: 0.6,
+    image: '/images/visa-students.webp',
+    alt: 'International students sitting together outside a university building',
+    rotate: 0.4,
     icon: GraduationCap,
   },
   {
     title: 'Work Visa Applications',
     short: 'Work visa',
-    description:
-      'Practical support for organising employment documents, sponsor papers and the supporting evidence needed for a work visa application.',
+    description: 'Practical support for organising employment documents, sponsor papers and the supporting evidence needed for a work visa application.',
     points: ['Employer and employment document checklist', 'Application file and supporting letter review'],
     className: 'service-business',
-    rotate: -0.5,
+    image: '/images/visa-work.webp',
+    alt: 'International professionals discussing documents in a business meeting',
+    rotate: -0.4,
     icon: Briefcase,
   },
   {
     title: 'Online Advice & File Review',
     short: 'File review',
-    description:
-      'A second look at your case and documents before you apply, with honest feedback about gaps, inconsistencies and next steps.',
+    description: 'A second look at your case and documents before you apply, with honest feedback about gaps, inconsistencies and next steps.',
     points: ['Online case and eligibility discussion', 'Document gap and consistency review'],
     className: 'service-finance',
-    rotate: 0.7,
+    image: '/images/visa-review.webp',
+    alt: 'Visa application documents, passport and laptop arranged for review',
+    rotate: 0.4,
     icon: FileCheck,
   },
 ]
 
 const processSteps = [
-  {
-    title: 'Share your goal online',
-    text: 'Tell us your destination, visa type, timeline and current situation through the online enquiry.',
-  },
-  {
-    title: 'Get an honest case view',
-    text: 'We review the information you share and identify the likely requirements, gaps and questions to resolve.',
-  },
-  {
-    title: 'Prepare your file remotely',
-    text: 'Documents, letters and supporting evidence are organised online around your actual case—not a generic template.',
-  },
-  {
-    title: 'Review before submission',
-    text: 'You see what is ready, what still needs attention and what happens next before you submit.',
-  },
+  { title: 'Share your goal online', text: 'Tell us your destination, visa type, timeline and current situation through the online enquiry.' },
+  { title: 'Get an honest case view', text: 'We review the information you share and identify the likely requirements, gaps and questions to resolve.' },
+  { title: 'Prepare your file remotely', text: 'Documents, letters and supporting evidence are organised online around your actual case—not a generic template.' },
+  { title: 'Review before submission', text: 'You see what is ready, what still needs attention and what happens next before you submit.' },
+]
+
+const destinations = [
+  { city: 'London', code: 'UK' },
+  { city: 'Toronto', code: 'CA' },
+  { city: 'Sydney', code: 'AU' },
+  { city: 'Berlin', code: 'DE' },
+  { city: 'Dubai', code: 'AE' },
 ]
 
 const faqs = [
   {
+    question: 'Is Hummingbirds only a visa consultancy?',
+    answer: 'No. Hummingbirds Global Services brings together visa consultancy, real estate, car sales and purchases, and commodity trading. Each enquiry is handled according to its own business area.',
+  },
+  {
     question: 'Which visa service should I choose?',
-    answer:
-      'Choose visit, student or work visa according to your main purpose. If you already have a file or are unsure where to begin, choose the online file review.',
+    answer: 'Choose visit, student or work visa according to your main purpose. If you already have a file or are unsure where to begin, choose the online file review.',
   },
   {
     question: 'Do you guarantee visa approval?',
-    answer:
-      'No. Visa decisions rest with the relevant embassy, immigration authority or decision-maker. Our role is honest advice, organised documents and careful file preparation.',
+    answer: 'No. Visa decisions rest with the relevant embassy, immigration authority or decision-maker. Our role is honest advice, organised documents and careful file preparation.',
   },
   {
-    question: 'What documents will I need?',
-    answer:
-      'Requirements depend on the destination, visa type and your circumstances. Your purpose, timeline and current documents are the starting point for a case-specific checklist.',
+    question: 'Do you have a showroom or office I can visit?',
+    answer: 'Our physical premises are in progress. Current enquiries are handled online, and no public office or showroom address is listed yet.',
   },
   {
-    question: 'Do I need to visit a physical office?',
-    answer:
-      'No. The consultancy is online by design, so enquiries, case discussions and document reviews can take place remotely without an office visit.',
+    question: 'Do you mention guaranteed trading returns?',
+    answer: 'No. Commodity markets involve risk. We do not present fixed profits, guaranteed returns or risk-free trading claims.',
   },
   {
     question: 'What happens after I prepare an enquiry?',
-    answer:
-      'The website assistant can answer general questions and prepare an email-ready case summary. You can then send it to sales@hummingbirdsglobal.org for review.',
+    answer: 'The website assistant can answer general visa questions and prepare an email-ready case summary. You can then send it to sales@hummingbirdsglobal.org for review.',
   },
 ]
 
@@ -118,29 +164,6 @@ function Brand() {
         <span>Global Services (Pvt) Ltd</span>
       </span>
     </a>
-  )
-}
-
-function RouteGlobe() {
-  return (
-    <div className="route-globe" aria-hidden="true">
-      <svg viewBox="0 0 480 480" role="presentation">
-        <circle className="globe-outline" cx="240" cy="240" r="176" />
-        <ellipse className="globe-line" cx="240" cy="240" rx="176" ry="70" />
-        <ellipse className="globe-line" cx="240" cy="240" rx="176" ry="126" />
-        <ellipse className="globe-line" cx="240" cy="240" rx="72" ry="176" />
-        <ellipse className="globe-line" cx="240" cy="240" rx="126" ry="176" />
-        <path className="globe-line" d="M64 240h352" />
-        <path className="route-path" d="M108 306C132 126 302 94 388 194" />
-        <circle className="route-start" cx="108" cy="306" r="8" />
-        <circle className="route-end" cx="388" cy="194" r="10" />
-        <circle className="route-end-ring" cx="388" cy="194" r="20" />
-      </svg>
-      <span className="route-label route-label-start">START HERE</span>
-      <span className="route-label route-label-end">GO GLOBAL</span>
-      <span className="route-plane"><Plane size={28} strokeWidth={1.6} /></span>
-      <img className="globe-crest" src="/brand/hummingbirds-shield.png" alt="" />
-    </div>
   )
 }
 
@@ -174,7 +197,7 @@ export default function Home() {
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     const brief = [
-      'HUMMINGBIRDS GLOBAL SERVICES — ENQUIRY',
+      'HUMMINGBIRDS GLOBAL SERVICES — VISA ENQUIRY',
       '',
       `Name: ${formData.name.trim()}`,
       `Service: ${selectedService}`,
@@ -226,8 +249,8 @@ export default function Home() {
         <div className="nav-shell">
           <Brand />
           <nav className="desktop-nav" aria-label="Main navigation">
-            <a href="#services">Services</a>
-            <a href="#process">Process</a>
+            <a href="#businesses">Businesses</a>
+            <a href="#services">Visa services</a>
             <a href="#about">About</a>
             <a href="#faq">FAQs</a>
           </nav>
@@ -244,11 +267,10 @@ export default function Home() {
           </button>
           {menuOpen && (
             <nav id="mobile-navigation" className="mobile-nav" aria-label="Mobile navigation">
-              {['services', 'process', 'about', 'faq'].map((id) => (
-                <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)}>
-                  {id === 'faq' ? 'FAQs' : id.charAt(0).toUpperCase() + id.slice(1)}
-                </a>
-              ))}
+              <a href="#businesses" onClick={() => setMenuOpen(false)}>Businesses</a>
+              <a href="#services" onClick={() => setMenuOpen(false)}>Visa services</a>
+              <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
+              <a href="#faq" onClick={() => setMenuOpen(false)}>FAQs</a>
               <a href="#enquiry" onClick={() => setMenuOpen(false)}>Start an enquiry <ArrowUpRight size={18} /></a>
             </nav>
           )}
@@ -259,45 +281,88 @@ export default function Home() {
         <section className="hero" aria-labelledby="hero-title">
           <div className="hero-grid page-grid">
             <div className="hero-heading-wrap">
-              <p className="eyebrow hero-eyebrow">Fully online visa consultancy</p>
+              <p className="eyebrow hero-eyebrow">One name. Four ways forward.</p>
               <h1 id="hero-title" className="hero-title">
-                <span className="hero-line hero-line-one">Your next</span>
-                <span className="hero-line hero-line-two">move, made</span>
-                <span className="hero-line hero-line-three">global.</span>
+                <span className="hero-line hero-line-one">Built for</span>
+                <span className="hero-line hero-line-two">your next</span>
+                <span className="hero-line hero-line-three">move.</span>
               </h1>
-            </div>
-            <div className="hero-side">
               <p className="hero-intro">
-                Honest online advice and careful file preparation for visit, student and work visas—without office visits or exaggerated promises.
+                Visa consultancy, real estate, car sales and purchases, and commodity trading—guided by clear advice and careful decisions.
               </p>
-              <a className="button button-primary" href="#enquiry">
-                <span>Start your visa enquiry</span><ArrowRight size={20} />
-              </a>
-              <a className="underlined-link" href="#services">Explore visa services</a>
-              <RouteGlobe />
+              <div className="hero-actions">
+                <a className="button button-primary" href="#businesses"><span>Explore our businesses</span><ArrowRight size={20} /></a>
+                <a className="underlined-link" href="#enquiry">Start a visa enquiry</a>
+              </div>
+            </div>
+            <div className="hero-collage" aria-label="Hummingbirds business areas">
+              {businesses.map((business, index) => (
+                <figure key={business.title} className={`hero-tile hero-tile-${index + 1}`}>
+                  <img src={business.image} alt={business.alt} loading={index < 2 ? 'eager' : 'lazy'} />
+                  <figcaption>{business.title}</figcaption>
+                </figure>
+              ))}
+              <img className="hero-crest" src="/brand/hummingbirds-shield.png" alt="" aria-hidden="true" />
             </div>
           </div>
           <div className="hero-footer page-grid">
-            <span>Honest advice</span><span>Visit visas</span><span>Student visas</span><span>Work visas</span>
+            <span><Plane size={16} /> Visa consultancy</span>
+            <span><Building2 size={16} /> Real estate</span>
+            <span><Car size={16} /> Cars</span>
+            <span><TrendingUp size={16} /> Commodities</span>
           </div>
         </section>
 
-        <div className="marquee" aria-label="Hummingbirds Global Services areas of expertise">
+        <div className="marquee" aria-label="Hummingbirds Global Services business areas">
           <div className="marquee-track">
             {[0, 1].map((group) => (
               <div className="marquee-group" key={group} aria-hidden={group === 1}>
-                <span>VISIT VISA FILES</span><i>✦</i><span>STUDENT VISA FILES</span><i>✦</i>
-                <span>WORK VISA FILES</span><i>✦</i><span>100% ONLINE CONSULTANCY</span><i>✦</i>
+                <span>VISA CONSULTANCY</span><i>✦</i><span>REAL ESTATE</span><i>✦</i>
+                <span>CAR SALES & PURCHASES</span><i>✦</i><span>COMMODITY TRADING</span><i>✦</i>
               </div>
             ))}
           </div>
         </div>
 
+        <section id="businesses" className="businesses-section section-pad" aria-labelledby="businesses-title">
+          <div className="section-heading page-grid">
+            <p className="eyebrow">A multi-business company</p>
+            <h2 id="businesses-title" className="display-heading section-title">Four businesses.<br />One standard.</h2>
+            <p className="section-intro">Different fields, the same approach: understand the requirement, explain the options clearly and handle every detail with care.</p>
+          </div>
+          <div className="business-grid page-grid">
+            {businesses.map((business) => (
+              <article className={`business-card ${business.className}`} key={business.title}>
+                <img src={business.image} alt={business.alt} loading="lazy" />
+                <div className="business-shade" />
+                <div className="business-content">
+                  <span className="business-number">{business.number}</span>
+                  <h3>{business.title}</h3>
+                  <p>{business.description}</p>
+                  <a href={business.link} target={business.link.startsWith('http') ? '_blank' : undefined} rel={business.link.startsWith('http') ? 'noreferrer' : undefined}>
+                    {business.action}<ArrowUpRight size={20} />
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
         <section id="services" className="services-section section-pad" aria-labelledby="services-title">
           <div className="section-heading page-grid">
-            <p className="eyebrow">Three visa pathways. One online process.</p>
+            <p className="eyebrow">Visa consultancy · Fully online</p>
             <h2 id="services-title" className="display-heading section-title">What visa are<br />you planning?</h2>
             <p className="section-intro">Choose your visa type or request an online file review. Every case starts with your purpose, documents and timeline.</p>
+          </div>
+          <div className="destination-rail page-grid" aria-label="Example world destinations">
+            <span className="destination-label">World destinations, case by case</span>
+            <div className="destination-list">
+              {destinations.map((destination) => (
+                <span className="destination" key={destination.city}>
+                  <b>{destination.code}</b>{destination.city}
+                </span>
+              ))}
+            </div>
           </div>
           <div className="service-stack">
             {services.map((service, index) => (
@@ -306,9 +371,12 @@ export default function Home() {
                 key={service.title}
                 style={{ '--card-rotate': `${service.rotate}deg`, zIndex: index + 1 } as CSSProperties}
               >
-                <div className="service-number">0{index + 1}</div>
+                <div className="service-image-wrap">
+                  <img src={service.image} alt={service.alt} loading="lazy" />
+                  <span>0{index + 1}</span>
+                </div>
                 <div className="service-main">
-                  <service.icon className="service-icon" size={34} strokeWidth={1.5} aria-hidden="true" />
+                  <service.icon className="service-icon" size={32} strokeWidth={1.5} aria-hidden="true" />
                   <h3>{service.title}</h3>
                   <p>{service.description}</p>
                 </div>
@@ -325,12 +393,36 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="process" className="process-section section-pad" aria-labelledby="process-title">
+        <section className="business-notes section-pad" aria-labelledby="business-notes-title">
+          <div className="business-notes-grid page-grid">
+            <div className="business-notes-heading">
+              <p className="eyebrow">Beyond visa services</p>
+              <h2 id="business-notes-title" className="display-heading">Practical support.<br />Clear decisions.</h2>
+            </div>
+            <div className="business-note">
+              <Building2 size={28} strokeWidth={1.5} />
+              <h3>Real Estate</h3>
+              <p>Support for property sales and purchases, requirement matching, viewing coordination and document readiness.</p>
+            </div>
+            <div className="business-note">
+              <Car size={28} strokeWidth={1.5} />
+              <h3>Car Sales & Purchases</h3>
+              <p>Vehicle sourcing and sale assistance with attention to condition, inspection, ownership documents and a clear transaction process.</p>
+            </div>
+            <div className="business-note">
+              <TrendingUp size={28} strokeWidth={1.5} />
+              <h3>Commodity Trading</h3>
+              <p>Research-led participation in commodity markets with disciplined planning. Market activity involves risk; no fixed return is promised.</p>
+            </div>
+          </div>
+        </section>
+
+        <section className="process-section section-pad" aria-labelledby="process-title">
           <div className="process-layout page-grid">
             <div className="process-heading">
-              <p className="eyebrow">How online consultancy works</p>
+              <p className="eyebrow">How online visa consultancy works</p>
               <h2 id="process-title" className="display-heading">Fully online.<br />Clearly prepared.</h2>
-              <p>From first question to final file review, everything is designed to happen remotely.</p>
+              <p>From first question to final file review, every visa case is designed to move forward remotely.</p>
             </div>
             <ol className="process-list">
               {processSteps.map((step, index) => (
@@ -348,20 +440,20 @@ export default function Home() {
           <div className="about-grid page-grid">
             <div className="about-statement">
               <p className="eyebrow">About Hummingbirds</p>
-              <h2 id="about-title" className="display-heading">Honest advice.<br />Proper preparation.</h2>
+              <h2 id="about-title" className="display-heading">One company.<br />Long-term trust.</h2>
             </div>
             <div className="about-copy">
               <p className="about-lead">
-                Hummingbirds is a fully online visa consultancy built around clear advice and carefully prepared application files.
+                Hummingbirds Global Services is a multi-business company bringing together visa consultancy, real estate, vehicles and commodity trading.
               </p>
               <p>
-                No physical office is needed. We work remotely, keep the process document-led and focus on visit, student and work visas—without presenting approval as guaranteed.
+                Our visa process is fully online. Showroom and office plans are in progress, so no public physical address is listed yet. We do not promise visa approval, guaranteed trading returns or outcomes we cannot control.
               </p>
             </div>
             <div className="values-row">
-              <div><span>01</span><h3>Honest case advice</h3><p>Straight feedback about your purpose, documents, gaps and the questions that need attention.</p></div>
-              <div><span>02</span><h3>Case-specific files</h3><p>Preparation shaped around your actual circumstances, not a copy-paste checklist.</p></div>
-              <div><span>03</span><h3>Online by design</h3><p>Enquiries, consultations and document reviews handled remotely, without an office visit.</p></div>
+              <div><span>01</span><h3>Clear advice</h3><p>Straight explanations about requirements, options, risks and the questions that need attention.</p></div>
+              <div><span>02</span><h3>Careful coordination</h3><p>Documents, details and next steps handled around the actual case or transaction.</p></div>
+              <div><span>03</span><h3>Honest progress</h3><p>No exaggerated claims, invented locations or promises of guaranteed outcomes.</p></div>
             </div>
           </div>
         </section>
@@ -369,9 +461,9 @@ export default function Home() {
         <section id="enquiry" className="enquiry-section section-pad" aria-labelledby="enquiry-title">
           <div className="enquiry-grid page-grid">
             <div className="enquiry-heading">
-              <p className="eyebrow">Your next step starts here</p>
+              <p className="eyebrow">Your visa next step starts here</p>
               <h2 id="enquiry-title" className="display-heading">Build your<br />enquiry brief.</h2>
-              <p>Answer four quick questions. You’ll get a structured brief to copy and share for an online case review.</p>
+              <p>Answer four quick questions. You’ll get a structured visa brief to copy and share for an online case review.</p>
               <div className="enquiry-note">
                 <Globe size={22} aria-hidden="true" />
                 <p><strong>Gmail handoff:</strong> this form opens a pre-addressed draft in Gmail. Review it and press Send; nothing is sent or stored by this website.</p>
@@ -503,9 +595,9 @@ export default function Home() {
         </section>
 
         <section className="final-cta" aria-labelledby="final-cta-title">
-          <p className="eyebrow">Your visa file starts here</p>
-          <h2 id="final-cta-title" className="display-heading">Let’s prepare<br />your visa file.</h2>
-          <a className="button button-dark" href="#enquiry"><span>Start your brief</span><ArrowUpRight size={21} /></a>
+          <p className="eyebrow">Your next move starts here</p>
+          <h2 id="final-cta-title" className="display-heading">Let’s move it<br />forward.</h2>
+          <a className="button button-dark" href="#enquiry"><span>Start your visa brief</span><ArrowUpRight size={21} /></a>
         </section>
       </main>
 
@@ -513,13 +605,13 @@ export default function Home() {
         <div className="footer-main page-grid">
           <Brand />
           <nav aria-label="Footer navigation">
-            <a href="#services">Services</a><a href="#process">Process</a><a href="#about">About</a><a href="#faq">FAQs</a>
+            <a href="#businesses">Businesses</a><a href="#services">Visa services</a><a href="#about">About</a><a href="#faq">FAQs</a>
           </nav>
           <a className="underlined-link" href="#top">Back to top ↑</a>
         </div>
         <div className="footer-bottom page-grid">
           <p>© 2026 Hummingbirds Global Services (Pvt) Ltd</p>
-          <p>Fully online consultancy · <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+          <p>Multi-business services · <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
         </div>
       </footer>
       <VisaAssistant />
